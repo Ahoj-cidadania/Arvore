@@ -685,7 +685,14 @@ canvas.addEventListener('touchend',()=>{ isPanning=false; });
 
 // ── caixa de verificação ─────────────────────────────────
 const norm = v => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-let desafio=null;
+let desafio=null, linhas=[];
+
+// sorteia um ID diferente do atual
+function sortear(){
+  const opcoes=linhas.filter(l=>l!==desafio);
+  if(opcoes.length) desafio=opcoes[Math.floor(Math.random()*opcoes.length)];
+  document.getElementById('gateRef').textContent=desafio.Pagina+'/'+desafio.Palavra;
+}
 
 async function iniciarDesafio(){
   const msg=document.getElementById('gateMsg');
@@ -693,11 +700,10 @@ async function iniciarDesafio(){
     const res=await fetch('senhas.xlsx');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const wb=XLSX.read(await res.arrayBuffer());
-    const linhas=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})
+    linhas=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})
       .filter(l=>l.ID!==''&&l.Pagina!==''&&l.Palavra!==''&&String(l.Senha).trim());
     if(!linhas.length) throw new Error('planilha vazia');
-    desafio=linhas[Math.floor(Math.random()*linhas.length)];   // sorteia um ID
-    document.getElementById('gateRef').textContent=desafio.Pagina+'/'+desafio.Palavra;
+    sortear();
     document.getElementById('gateBtn').disabled=false;
     document.getElementById('gateInput').focus();
   }catch(err){ msg.textContent='Não foi possível carregar o desafio: '+err.message; }
@@ -711,8 +717,9 @@ document.getElementById('gateBox').addEventListener('submit',e=>{
     document.getElementById('gate').remove();
     fetchData();
   } else {
-    document.getElementById('gateMsg').textContent='Não é essa palavra. Tente novamente.';
-    campo.select();
+    document.getElementById('gateMsg').textContent='Não é essa palavra. Veja a nova posição.';
+    sortear();
+    campo.value=''; campo.focus();
   }
 });
 
