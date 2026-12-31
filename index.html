@@ -136,6 +136,8 @@ canvas{touch-action:none;background:transparent}
 #gate{overflow-y:auto;align-items:flex-start}
 #gateBox{margin:auto;flex-shrink:0;max-width:440px}
 #enigma{font-size:13px;line-height:1.6;display:flex;flex-direction:column;gap:10px}
+.p-section-title::after{content:'';display:block;border-bottom:1px solid var(--linha);margin-top:4px}
+.p-badge,.male-badge,.female-badge{background:none;border:0;border-radius:0;padding:0;font-family:inherit;font-size:12px;font-weight:normal;letter-spacing:0;text-transform:none;color:var(--sepia)}
 /* ── busca e centralizar ── */
 #tools{position:absolute;top:10px;left:10px;right:10px;z-index:5;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
 #busca{position:relative;flex:1;max-width:300px;pointer-events:auto}
@@ -179,7 +181,6 @@ canvas{position:relative;z-index:1}
 </div>
 <div id="gate" inert>
   <form id="gateBox" autocomplete="off">
-    <h1>A resposta está em sua leitura</h1>
     <div id="enigma">
       <p>Os filhos do vidro e do aço aprenderam que nem tudo o que se vê está à vista.</p>
       <p>O vidro permite olhar para trás.<br>O aço resiste à passagem do tempo.<br>E as janelas guardam histórias que nem sempre foram contadas.</p>
@@ -205,7 +206,7 @@ canvas{position:relative;z-index:1}
     <canvas id="cvs"></canvas>
     <div id="tools">
       <div id="busca"><input id="buscaInput" placeholder="Buscar nome…" autocomplete="off" aria-label="Buscar nome"><div id="buscaLista"></div></div>
-      <button id="centrar" type="button">⌖ Centralizar</button>
+      <button id="centrar" type="button">Centralizar</button>
     </div>
   </div>
 
@@ -338,14 +339,13 @@ function openPanel(id){
 
   const isFemale=p.sexo==='F';
   const badge=isFemale
-    ?'<span class="p-badge female-badge">♀ Feminino</span>'
-    :'<span class="p-badge male-badge">♂ Masculino</span>';
+    ?'<span class="p-badge female-badge">Feminino</span>'
+    :'<span class="p-badge male-badge">Masculino</span>';
 
-  function row(icon,label,val){
+  function row(label,val){
     const empty=!val;
     const display=val||'Não informado';
     return `<div class="p-row">
-      <span class="p-icon">${icon}</span>
       <span class="p-label">${label}</span>
       <span class="p-val${empty?' empty':''}">${display}</span>
     </div>`;
@@ -361,31 +361,31 @@ function openPanel(id){
     </div>
 
     <div class="p-section">
-      <div class="p-section-title">👨‍👩‍👦 Filiação</div>
-      ${row('👨','Pai', paiNome)}
-      ${row('👩','Mãe', maeNome)}
+      <div class="p-section-title">Filiação</div>
+      ${row('Pai', paiNome)}
+      ${row('Mãe', maeNome)}
     </div>
 
     <div class="p-section">
-      <div class="p-section-title">📅 Nascimento</div>
-      ${row('🗓️','Data',p.dataNasc)}
-      ${row('📍','Local',p.localNasc)}
+      <div class="p-section-title">Nascimento</div>
+      ${row('Data',p.dataNasc)}
+      ${row('Local',p.localNasc)}
     </div>
 
     <div class="p-section">
-      <div class="p-section-title">✝️ Óbito</div>
-      ${row('🗓️','Data',p.dataObit)}
-      ${row('📍','Local',p.localObit)}
+      <div class="p-section-title">Óbito</div>
+      ${row('Data',p.dataObit)}
+      ${row('Local',p.localObit)}
     </div>
 
     <div class="p-section">
-      <div class="p-section-title">💍 Casamento</div>
-      ${row('🗓️','Data',p.dataCas)}
-      ${row('📍','Local',p.localCas)}
+      <div class="p-section-title">Casamento</div>
+      ${row('Data',p.dataCas)}
+      ${row('Local',p.localCas)}
     </div>
 
     <div class="p-section">
-      <div class="p-section-title">📝 Sumário</div>
+      <div class="p-section-title">Sumário</div>
       <div class="p-sumario${!p.sumario?' empty':''}">${p.sumario||'Sem descrição.'}</div>
     </div>
 
